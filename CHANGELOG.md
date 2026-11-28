@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## I3L-20261128-232514-2 — Se promener à pied sur l'île (correction)
+
+- Retour de validation « aucun bouton Se promener » : ajout d'un grand bouton bien visible « Se promener sur l'île », en bas au centre de l'écran en vue d'ensemble (il disparaît à pied et revient au retour). Le petit bouton « Se promener / Vue d'ensemble » du haut reste disponible.
+- Le message d'accueil et le panneau « Comment explorer » indiquent ce bouton.
+- Feuille de style et scripts chargés avec un numéro de version (`?v=2`) pour que le navigateur ne garde pas une ancienne version en cache, qui pouvait rendre le bouton inactif.
+- `joueur.js` : si l'extension de regard à la souris ne se charge pas, la marche au clavier et aux boutons tactiles fonctionne quand même.
+
 ## I3L-20261128-232514-2 — Se promener à pied sur l'île
 
 - Nouveau bouton « Se promener » (devient « Vue d'ensemble ») : le visiteur est déposé sur la plage, à 1,60 m au-dessus du sol, tourné vers l'intérieur de l'île.

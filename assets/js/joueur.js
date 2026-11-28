@@ -39,9 +39,14 @@ var Joueur = (function () {
   function initialiser(cam, element) {
     camera = cam;
     canvas = element;
-    regard = new PointerLockControls(camera, element);
-    regard.minPolarAngle = 0.2;            // on ne se tord pas le cou à la verticale
-    regard.maxPolarAngle = Math.PI - 0.2;
+    // Si l'extension de regard à la souris manque, la marche au clavier et aux boutons fonctionne quand même.
+    try {
+      regard = new PointerLockControls(camera, element);
+      regard.minPolarAngle = 0.2;            // on ne se tord pas le cou à la verticale
+      regard.maxPolarAngle = Math.PI - 0.2;
+    } catch (e) {
+      regard = null;
+    }
     document.addEventListener('keydown', function (e) { surTouche(e, true); });
     document.addEventListener('keyup', function (e) { surTouche(e, false); });
     window.addEventListener('blur', toutRelacher);
@@ -60,12 +65,12 @@ var Joueur = (function () {
   function sortir() {
     actif = false;
     toutRelacher();
-    if (regard.isLocked) regard.unlock();
+    if (regard && regard.isLocked) regard.unlock();
   }
 
   // Verrouille la souris (doit être appelé pendant un clic). Sans effet si le navigateur refuse.
   function verrouiller() {
-    if (!actif || regard.isLocked) return;
+    if (!actif || !regard || regard.isLocked) return;
     try {
       var p = canvas.requestPointerLock();
       if (p && p.catch) p.catch(function () {});
@@ -109,7 +114,7 @@ var Joueur = (function () {
     commander: commander,
     mettreAJour: mettreAJour,
     estVerrouille: function () { return !!(regard && regard.isLocked); },
-    surVerrouillage: function (fn) { regard.addEventListener('lock', fn); },
-    surLiberation: function (fn) { regard.addEventListener('unlock', fn); }
+    surVerrouillage: function (fn) { if (regard) regard.addEventListener('lock', fn); },
+    surLiberation: function (fn) { if (regard) regard.addEventListener('unlock', fn); }
   };
 })();

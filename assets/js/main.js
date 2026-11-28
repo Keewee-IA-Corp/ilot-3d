@@ -57,6 +57,7 @@
 
   // --- Interface ---
   var boutonMode = document.getElementById('btn-mode');
+  var boutonPromenade = document.getElementById('btn-promenade');
   var bouton = document.getElementById('btn-aide');
   var aide = document.getElementById('aide');
   var aideEnsemble = document.getElementById('aide-ensemble');
@@ -87,6 +88,7 @@
     document.body.classList.toggle('mode-marche', marche);
     document.body.classList.toggle('tactile', tactile);
     boutonMode.textContent = marche ? 'Vue d\'ensemble' : 'Se promener';
+    boutonPromenade.hidden = marche;
     aideEnsemble.hidden = marche;
     aideMarche.hidden = !marche;
     pad.hidden = !(marche && tactile);
@@ -125,6 +127,11 @@
 
   boutonMode.addEventListener('click', function () {
     if (mode === 'marche') vueEnsemble(); else sePromener();
+  });
+  // Le grand bouton du bas : le focus passe ensuite au bouton « Vue d'ensemble » (le grand bouton disparaît).
+  boutonPromenade.addEventListener('click', function () {
+    sePromener();
+    boutonMode.focus();
   });
 
   // Ordinateur : clic dans la scène pour commencer (verrouillage de la souris).
@@ -176,7 +183,7 @@
   });
 
   majInterface();
-  annoncer('Bienvenue sur l\'île ! Glissez pour tourner autour, pincez ou utilisez la molette pour zoomer.', 8000);
+  annoncer('Bienvenue sur l\'île ! Glissez pour tourner autour, zoomez, ou touchez « Se promener sur l\'île » pour marcher.', 8000);
 
   Scene3D.demarrer();
 })();

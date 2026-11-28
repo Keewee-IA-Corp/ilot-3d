@@ -7,6 +7,7 @@
   --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --bouton-pad: 60px;
   --hauteur-pad: calc(3 * var(--bouton-pad) + 2 * 6px);
+  --hauteur-appel: 56px;
 }
 
 * { box-sizing: border-box; }
@@ -29,6 +30,22 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--polic
 }
 .hud-bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
 .hud-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* Grand bouton « Se promener sur l'île », en bas au centre, en vue d'ensemble seulement */
+.appel {
+  position: fixed; bottom: var(--espace); left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: var(--hauteur-appel); padding: 12px 24px; max-width: calc(100% - 2 * var(--espace));
+  font: inherit; font-size: 1.15rem; font-weight: 700; white-space: nowrap;
+  border: 3px solid #fff; border-radius: 999px; background: var(--accent); color: #fff; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.appel:hover { filter: brightness(1.1); }
+.appel:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.appel[hidden] { display: none; }
+.appel-icone { flex: none; }
+/* En vue d'ensemble, l'annonce passe au-dessus du grand bouton */
+body:not(.mode-marche) .annonce { bottom: calc(var(--hauteur-appel) + 2 * var(--espace)); }
 
 /* Boutons de marche (écran tactile) : une croix en bas au centre */
 .pad {

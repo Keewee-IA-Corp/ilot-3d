@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ilot 3D — une île low-poly à explorer</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- ?v=… : force le navigateur à recharger les fichiers après une mise à jour (pas d'ancienne version en cache) -->
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 
   <!-- Three.js depuis le CDN, version figée. Seule dépendance externe autorisée (skill environnements-3d-threejs). -->
   <script type="importmap">
@@ -40,7 +41,7 @@
           <li><strong>Souris</strong> : cliquer-glisser pour tourner autour de l'île, molette pour zoomer ou dézoomer.</li>
           <li><strong>Écran tactile</strong> : glisser un doigt pour tourner autour de l'île, pincer avec deux doigts pour zoomer ou dézoomer.</li>
           <li><strong>Clavier</strong> : boutons accessibles avec Tab, puis Entrée pour les activer.</li>
-          <li><strong>Se promener</strong> : le bouton en haut vous dépose sur la plage pour marcher sur l'île.</li>
+          <li><strong>Se promener</strong> : le grand bouton « Se promener sur l'île » en bas de l'écran (ou « Se promener » en haut) vous dépose sur la plage pour marcher sur l'île.</li>
         </ul>
         <p>La caméra reste toujours au-dessus de l'eau. Après quelques secondes sans geste, la rotation automatique reprend.</p>
       </div>
@@ -58,6 +59,15 @@
         <p>Vous suivez le relief ; la cabane et les rochers vous barrent la route, et l'on ne peut pas aller dans l'eau au-delà de la plage.</p>
       </div>
     </section>
+
+    <!-- Grand bouton d'appel, bien visible en vue d'ensemble : passe à la promenade à pied -->
+    <button type="button" id="btn-promenade" class="appel">
+      <svg class="appel-icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <circle cx="13" cy="4" r="2" fill="currentColor"/>
+        <path d="M10 22l2-7 3 3v6M8 12l2-5 4 1 2 4 3 1M10 7l-3 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Se promener sur l'île
+    </button>
 
     <!-- Boutons de marche pour écran tactile (maintenir appuyé) -->
     <div id="pad" class="pad" role="group" aria-label="Commandes de marche" hidden>
@@ -86,10 +96,11 @@
 
     // Ordre important : scene.js d'abord, main.js en dernier.
     const SCRIPTS = ['assets/js/scene.js', 'assets/js/monde.js', 'assets/js/joueur.js', 'assets/js/main.js'];
+    const VERSION = '2'; // à changer à chaque mise à jour des scripts, pour contourner le cache du navigateur
     for (const src of SCRIPTS) {
       await new Promise((ok, echec) => {
         const s = document.createElement('script');
-        s.src = src;
+        s.src = src + '?v=' + VERSION;
         s.onload = ok;
         s.onerror = () => echec(new Error('Script introuvable : ' + src));
         document.body.appendChild(s);
