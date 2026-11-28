@@ -12,7 +12,7 @@ Ouvrez `index.html` dans un navigateur récent (double-clic suffit, aucun serveu
 
 ## Pages
 
-- `index.html` : la scène 3D de l'île en vue d'ensemble.
+- `index.html` : la scène 3D de l'île, en vue d'ensemble ou à pied.
 
 ## Comment explorer
 
@@ -20,11 +20,19 @@ Ouvrez `index.html` dans un navigateur récent (double-clic suffit, aucun serveu
 - **Souris** : cliquer-glisser pour tourner autour de l'île, molette pour zoomer.
 - **Écran tactile** : glisser un doigt pour tourner, pincer pour zoomer.
 - La caméra reste toujours au-dessus de l'eau ; la rotation automatique reprend après quelques secondes sans geste.
-- Le bouton « Comment explorer » (en haut à droite) affiche ces explications.
+- Le bouton « Comment explorer » (en haut à droite) affiche ces explications ; son contenu s'adapte au mode (vue d'ensemble ou à pied).
+
+### Se promener à pied
+
+- Le bouton « Se promener » vous dépose sur la plage, à hauteur d'yeux, face à l'intérieur de l'île. Le bouton devient « Vue d'ensemble » pour revenir.
+- **Ordinateur** : cliquez dans la scène pour commencer, puis bougez la souris pour regarder autour. Marchez avec **ZQSD**, **WASD** ou les **flèches**. **Échap** ramène à la vue d'ensemble.
+- **Écran tactile** : des boutons en bas de l'écran (à maintenir appuyés) permettent d'avancer, de reculer et de tourner à gauche ou à droite.
+- On suit le relief, la cabane et les rochers (ainsi que les troncs de palmiers) barrent la route, et l'on ne peut pas aller dans l'eau au-delà de la plage.
 
 ## Organisation du code
 
 - `assets/js/scene.js` : moteur de rendu, caméra, ciel, brume, soleil et ombres, boucle d'animation.
-- `assets/js/monde.js` : construction de l'île (relief, mer animée, palmiers, rochers, cabane), entièrement en code.
-- `assets/js/main.js` : contrôles de la caméra et interface.
+- `assets/js/monde.js` : construction de l'île (relief, mer animée, palmiers, rochers, cabane), entièrement en code ; zones où l'on peut marcher (`peutMarcher`) et point de départ de la promenade.
+- `assets/js/joueur.js` : la promenade à pied (commandes clavier, souris et tactiles, déplacement, collisions, suivi du relief).
+- `assets/js/main.js` : contrôles de la caméra, passage d'un mode à l'autre et interface.
 - `assets/css/style.css` : mise en page plein écran et interface par-dessus la 3D.

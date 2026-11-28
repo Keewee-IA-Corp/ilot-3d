@@ -5,6 +5,8 @@
   --rayon: 12px;
   --espace: 12px;
   --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bouton-pad: 60px;
+  --hauteur-pad: calc(3 * var(--bouton-pad) + 2 * 6px);
 }
 
 * { box-sizing: border-box; }
@@ -26,6 +28,28 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--polic
   background: var(--accent); color: #fff; cursor: pointer;
 }
 .hud-bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.hud-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* Boutons de marche (écran tactile) : une croix en bas au centre */
+.pad {
+  position: fixed; bottom: var(--espace); left: 50%; transform: translateX(-50%);
+  display: grid; gap: 6px;
+  grid-template-columns: repeat(3, var(--bouton-pad));
+  grid-template-rows: repeat(3, var(--bouton-pad));
+  grid-template-areas: ". av ." "tg . td" ". re .";
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.pad[hidden] { display: none; }
+.pad-bouton {
+  font: inherit; font-size: 1.6rem; line-height: 1; border: 0; border-radius: var(--rayon);
+  background: var(--fond-panneau); color: var(--encre); cursor: pointer; touch-action: none;
+}
+.pad-bouton.appuye { background: var(--accent); color: #fff; }
+.pad-bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.pad-avancer { grid-area: av; }
+.pad-gauche { grid-area: tg; }
+.pad-droite { grid-area: td; }
+.pad-reculer { grid-area: re; }
 
 .panneau {
   position: fixed; top: 64px; right: var(--espace); max-width: min(360px, calc(100% - 2 * var(--espace)));
@@ -34,6 +58,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--polic
   font-size: 0.95rem; line-height: 1.4;
 }
 .panneau[hidden] { display: none; }
+/* Petit écran : les boutons du haut passent sur deux lignes, le panneau descend d'autant */
+@media (max-width: 430px) {
+  .panneau { top: 108px; max-height: calc(100% - 164px); }
+}
 .panneau h2 { margin: 0 0 6px; font-size: 1.05rem; }
 .panneau p { margin: 0 0 8px; }
 .panneau ul { margin: 0 0 8px; padding-left: 18px; }
@@ -43,6 +71,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--polic
   max-width: calc(100% - 2 * var(--espace)); text-align: center;
   padding: 6px 12px; background: var(--fond-panneau); border-radius: var(--rayon); font-size: 0.9rem; }
 .annonce:empty { display: none; }
+/* À pied sur écran tactile, l'annonce passe au-dessus des boutons de marche */
+.mode-marche.tactile .annonce { bottom: calc(var(--hauteur-pad) + 2 * var(--espace)); }
 
 .erreur { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
   background: #f6efe4; font-size: 1.1rem; }

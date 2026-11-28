@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## I3L-20261128-232514-2 — Se promener à pied sur l'île
+
+- Nouveau bouton « Se promener » (devient « Vue d'ensemble ») : le visiteur est déposé sur la plage, à 1,60 m au-dessus du sol, tourné vers l'intérieur de l'île.
+- Nouveau fichier `assets/js/joueur.js` : marche à la première personne avec `PointerLockControls` (importé dans l'amorce) ; clic dans la scène pour commencer, souris pour regarder, ZQSD / WASD / flèches pour marcher (vitesse basée sur le temps écoulé), Échap pour revenir à la vue d'ensemble.
+- Écran tactile : croix de boutons en bas de l'écran (avancer, reculer, tourner à gauche, tourner à droite), à maintenir appuyés.
+- `monde.js` : la caméra suit le relief ; collisions avec la cabane (boîte orientée), les rochers et les troncs de palmiers (cercles) ; interdiction de marcher sous le niveau de la plage sèche (pas d'entrée dans l'eau). Glissement le long des obstacles.
+- Panneau « Comment explorer » : contenu différent selon le mode, avec les commandes de la marche quand on est à pied.
+- La position de la caméra en vue d'ensemble est retrouvée au retour.
+
 ## I3L-20261128-232514 — Afficher la scène de l'île en vue d'ensemble
 
 - Création de la page `index.html` avec la scène 3D plein écran (Three.js 0.170.0 depuis jsDelivr) et les messages de secours (WebGL indisponible, pas d'internet).

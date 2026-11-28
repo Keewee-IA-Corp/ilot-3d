@@ -1,4 +1,5 @@
-/* Point d'entrée : assemble la scène, l'île, les contrôles et l'interface. Chargé en dernier. */
+/* Point d'entrée : assemble la scène, l'île, les contrôles et l'interface. Chargé en dernier.
+   Deux modes : « ensemble » (caméra en orbite autour de l'île) et « marche » (à pied, voir joueur.js). */
 (function () {
   if (!Scene3D) return; // WebGL indisponible : le message est déjà affiché
 
@@ -9,8 +10,11 @@
   var VITESSE_ROTATION = reduit ? 0.15 : 0.5;   // tour lent (autoRotateSpeed 0.5 ≈ un tour en 2 minutes)
   var REPRISE_APRES = 6;                        // secondes sans geste avant que la rotation reprenne
 
+  var camera = Scene3D.camera;
+  var canvas = Scene3D.renderer.domElement;
+
   // Contrôles « vue d'ensemble » : tourner autour de l'île et zoomer, sans passer sous l'eau.
-  var controles = new OrbitControls(Scene3D.camera, Scene3D.renderer.domElement);
+  var controles = new OrbitControls(camera, canvas);
   controles.target.set(0, 1.5, 0);
   controles.enableDamping = true;
   controles.enablePan = false;            // la cible reste au centre de l'île, au-dessus de l'eau
@@ -33,34 +37,146 @@
     calme = 0;
   });
 
+  Joueur.initialiser(camera, canvas);
+
+  var mode = 'ensemble';
+  var positionEnsemble = new THREE.Vector3();
+
   Scene3D.chaqueImage(function (delta, temps) {
-    if (!enGeste && !controles.autoRotate) {
-      calme += delta;
-      if (calme >= REPRISE_APRES) controles.autoRotate = true;
+    if (mode === 'marche') {
+      Joueur.mettreAJour(delta);
+    } else {
+      if (!enGeste && !controles.autoRotate) {
+        calme += delta;
+        if (calme >= REPRISE_APRES) controles.autoRotate = true;
+      }
+      controles.update(delta);
     }
-    controles.update(delta);
     Monde.animerMer(temps, AMPLITUDE_VAGUES);
   });
 
-  // Panneau d'aide « Comment explorer »
+  // --- Interface ---
+  var boutonMode = document.getElementById('btn-mode');
   var bouton = document.getElementById('btn-aide');
   var aide = document.getElementById('aide');
+  var aideEnsemble = document.getElementById('aide-ensemble');
+  var aideMarche = document.getElementById('aide-marche');
+  var pad = document.getElementById('pad');
+  var annonce = document.getElementById('annonce');
+
+  var minuterieAnnonce = null;
+  function annoncer(texte, duree) {
+    clearTimeout(minuterieAnnonce);
+    annonce.textContent = texte;
+    if (duree) minuterieAnnonce = setTimeout(function () { annonce.textContent = ''; }, duree);
+  }
+
+  // Écran tactile : détecté au démarrage, ou dès le premier contact du doigt.
+  var tactile = !!(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches);
+  window.addEventListener('touchstart', function () {
+    if (!tactile) { tactile = true; majInterface(); }
+  }, { passive: true });
+
+  function fermerAide() {
+    aide.hidden = true;
+    bouton.setAttribute('aria-expanded', 'false');
+  }
+
+  function majInterface() {
+    var marche = mode === 'marche';
+    document.body.classList.toggle('mode-marche', marche);
+    document.body.classList.toggle('tactile', tactile);
+    boutonMode.textContent = marche ? 'Vue d\'ensemble' : 'Se promener';
+    aideEnsemble.hidden = marche;
+    aideMarche.hidden = !marche;
+    pad.hidden = !(marche && tactile);
+  }
+
+  function consigneMarche() {
+    return tactile
+      ? 'Vous êtes sur la plage. Maintenez les boutons en bas de l\'écran pour avancer, reculer et tourner.'
+      : 'Vous êtes sur la plage. Cliquez dans la scène pour regarder avec la souris, puis marchez avec ZQSD, WASD ou les flèches. Échap : vue d\'ensemble.';
+  }
+
+  function sePromener() {
+    if (mode === 'marche') return;
+    positionEnsemble.copy(camera.position);
+    controles.enabled = false;
+    controles.autoRotate = false;
+    mode = 'marche';
+    Joueur.entrer();
+    majInterface();
+    annoncer(consigneMarche(), tactile ? 8000 : 0);
+  }
+
+  function vueEnsemble() {
+    if (mode === 'ensemble') return;
+    mode = 'ensemble';
+    Joueur.sortir();
+    toucherPad.relacherTout();
+    camera.position.copy(positionEnsemble);
+    controles.enabled = true;
+    controles.autoRotate = false;
+    calme = 0;
+    controles.update();
+    majInterface();
+    annoncer('Retour à la vue d\'ensemble au-dessus de l\'île.', 5000);
+  }
+
+  boutonMode.addEventListener('click', function () {
+    if (mode === 'marche') vueEnsemble(); else sePromener();
+  });
+
+  // Ordinateur : clic dans la scène pour commencer (verrouillage de la souris).
+  canvas.addEventListener('click', function (e) {
+    if (mode !== 'marche' || e.pointerType === 'touch') return;
+    Joueur.verrouiller();
+  });
+  Joueur.surVerrouillage(function () {
+    fermerAide();
+    annoncer('Regardez avec la souris, marchez avec ZQSD, WASD ou les flèches. Échap : vue d\'ensemble.', 6000);
+  });
+  // Échap libère la souris (géré par le navigateur) : on revient alors à la vue d'ensemble.
+  Joueur.surLiberation(vueEnsemble);
+
+  // Boutons tactiles : la commande reste active tant que le doigt appuie.
+  var toucherPad = (function () {
+    var boutons = pad.querySelectorAll('[data-commande]');
+    function relacher(b) { Joueur.commander(b.getAttribute('data-commande'), false); b.classList.remove('appuye'); }
+    Array.prototype.forEach.call(boutons, function (b) {
+      var cmd = b.getAttribute('data-commande');
+      b.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (b.setPointerCapture) { try { b.setPointerCapture(e.pointerId); } catch (err) { /* sans capture */ } }
+        Joueur.commander(cmd, true);
+        b.classList.add('appuye');
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (type) {
+        b.addEventListener(type, function () { relacher(b); });
+      });
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+    return { relacherTout: function () { Array.prototype.forEach.call(boutons, relacher); } };
+  })();
+
+  // Panneau d'aide « Comment explorer » (son contenu suit le mode en cours)
   bouton.addEventListener('click', function () {
     var ouvert = aide.hidden;
     aide.hidden = !ouvert;
     bouton.setAttribute('aria-expanded', String(ouvert));
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !aide.hidden) {
-      aide.hidden = true;
-      bouton.setAttribute('aria-expanded', 'false');
+    if (e.key !== 'Escape') return;
+    if (!aide.hidden) {
+      fermerAide();
       bouton.focus();
+    } else if (mode === 'marche') {
+      vueEnsemble(); // à pied sans souris verrouillée (avant le clic, ou au clavier seul)
     }
   });
 
-  var annonce = document.getElementById('annonce');
-  annonce.textContent = 'Bienvenue sur l\'île ! Glissez pour tourner autour, pincez ou utilisez la molette pour zoomer.';
-  setTimeout(function () { annonce.textContent = ''; }, 8000);
+  majInterface();
+  annoncer('Bienvenue sur l\'île ! Glissez pour tourner autour, pincez ou utilisez la molette pour zoomer.', 8000);
 
   Scene3D.demarrer();
 })();

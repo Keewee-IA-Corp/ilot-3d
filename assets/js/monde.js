@@ -160,7 +160,43 @@ var Monde = (function () {
     palmier.rotation.y = rotation;
     palmier.scale.setScalar(echelle);
     scene.add(palmier);
+    obstacles.push([x, z, 0.3 * echelle]);
     return palmier;
+  }
+
+  // --- Zones où l'on ne peut pas marcher (promenade à pied) ---
+  // Cercles [x, z, rayon] pour les rochers et les troncs de palmiers, boîtes orientées pour les cabanes.
+  var obstacles = [];
+  var cabanes = [];
+  var NIVEAU_MARCHE_MIN = 0.25; // sous cette hauteur de sol, c'est le sable mouillé puis l'eau : interdit
+
+  // Vrai si un marcheur de rayon donné peut se tenir en (x, z) : sur la terre ferme, hors des obstacles.
+  function peutMarcher(x, z, rayon) {
+    if (hauteurSol(x, z) < NIVEAU_MARCHE_MIN) return false;
+    for (var i = 0; i < obstacles.length; i++) {
+      var o = obstacles[i];
+      var dx = x - o[0], dz = z - o[1], r = o[2] + rayon;
+      if (dx * dx + dz * dz < r * r) return false;
+    }
+    for (var c = 0; c < cabanes.length; c++) {
+      var cab = cabanes[c];
+      var ex = x - cab.x, ez = z - cab.z;
+      // Passage dans le repère de la cabane (rotation inverse autour de y)
+      var lx = ex * cab.cos - ez * cab.sin;
+      var lz = ex * cab.sin + ez * cab.cos;
+      if (Math.abs(lx) < cab.demiX + rayon && Math.abs(lz) < cab.demiZ + rayon) return false;
+    }
+    return true;
+  }
+
+  // Point de départ de la promenade : sur la plage, regard tourné vers le centre de l'île.
+  function pointDeDepart() {
+    for (var k = 0; k < 24; k++) {
+      var a = k * (Math.PI * 2 / 24);
+      var pt = pointSurIle(a, 0.12);
+      if (peutMarcher(pt[0], pt[1], 0.8)) return { x: pt[0], z: pt[1], cap: Math.atan2(pt[0], pt[1]) };
+    }
+    return { x: 0, z: 10, cap: 0 };
   }
 
   // Rochers répétés : un seul InstancedMesh, tailles et rotations variées mais déterministes.
@@ -179,6 +215,7 @@ var Monde = (function () {
       s.set(taille * (1 + (i % 3) * 0.2), taille * 0.75, taille);
       m.compose(p, q, s);
       rochers.setMatrixAt(i, m);
+      obstacles.push([r[0], r[1], Math.max(s.x, s.z)]);
     });
     scene.add(rochers);
   }
@@ -209,6 +246,8 @@ var Monde = (function () {
     cabane.position.set(x, hauteurSol(x, z), z);
     cabane.rotation.y = rotation || 0;
     scene.add(cabane);
+    // Emprise au sol : le plancher (4.4 × 3.6) plus un peu de marge pour le débord du toit.
+    cabanes.push({ x: x, z: z, cos: Math.cos(cabane.rotation.y), sin: Math.sin(cabane.rotation.y), demiX: 2.35, demiZ: 1.95 });
     return cabane;
   }
 
@@ -236,5 +275,8 @@ var Monde = (function () {
     creerCabane(scene, -7, 5, -0.6);
   }
 
-  return { construire: construire, animerMer: animerMer, hauteurSol: hauteurSol, COULEURS: COULEURS };
+  return {
+    construire: construire, animerMer: animerMer, hauteurSol: hauteurSol,
+    peutMarcher: peutMarcher, pointDeDepart: pointDeDepart, COULEURS: COULEURS
+  };
 })();
