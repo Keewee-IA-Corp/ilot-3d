@@ -1,0 +1,49 @@
+:root {
+  --encre: #1d2433;
+  --fond-panneau: rgba(255, 255, 255, 0.9);
+  --accent: #a8432c;
+  --rayon: 12px;
+  --espace: 12px;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--police); color: var(--encre); background: #bfe3f5; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.hud {
+  position: fixed; top: var(--espace); left: var(--espace); right: var(--espace);
+  display: flex; justify-content: space-between; align-items: center; gap: var(--espace);
+  pointer-events: none;
+}
+.hud > * { pointer-events: auto; }
+.hud-titre { margin: 0; padding: 6px 12px; background: var(--fond-panneau); border-radius: var(--rayon); font-weight: 700; }
+.hud-bouton {
+  font: inherit; padding: 8px 14px; border: 0; border-radius: var(--rayon);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+.hud-bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+
+.panneau {
+  position: fixed; top: 64px; right: var(--espace); max-width: min(360px, calc(100% - 2 * var(--espace)));
+  max-height: calc(100% - 120px); overflow-y: auto;
+  padding: var(--espace) 16px; background: var(--fond-panneau); border-radius: var(--rayon);
+  font-size: 0.95rem; line-height: 1.4;
+}
+.panneau[hidden] { display: none; }
+.panneau h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.panneau p { margin: 0 0 8px; }
+.panneau ul { margin: 0 0 8px; padding-left: 18px; }
+.panneau li { margin-bottom: 4px; }
+
+.annonce { position: fixed; bottom: var(--espace); left: 50%; transform: translateX(-50%); margin: 0;
+  max-width: calc(100% - 2 * var(--espace)); text-align: center;
+  padding: 6px 12px; background: var(--fond-panneau); border-radius: var(--rayon); font-size: 0.9rem; }
+.annonce:empty { display: none; }
+
+.erreur { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
+  background: #f6efe4; font-size: 1.1rem; }
+.erreur[hidden] { display: none; }

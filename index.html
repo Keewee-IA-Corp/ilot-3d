@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilot 3D — une île low-poly à explorer</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Three.js depuis le CDN, version figée. Seule dépendance externe autorisée (skill environnements-3d-threejs). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <h1 class="sr-only">Ilot 3D : une île low-poly au milieu de l'océan</h1>
+
+    <!-- Le canvas 3D occupe tout l'écran -->
+    <canvas id="scene" aria-label="Scène 3D : une petite île low-poly entourée d'une mer bleue, avec une plage de sable, de l'herbe, une colline, des palmiers, des rochers et une cabane en bois"></canvas>
+
+    <!-- Interface (HUD) en HTML par-dessus la 3D -->
+    <div class="hud">
+      <p class="hud-titre">Ilot 3D</p>
+      <button type="button" id="btn-aide" class="hud-bouton" aria-expanded="false" aria-controls="aide">Comment explorer</button>
+    </div>
+    <section id="aide" class="panneau" aria-labelledby="aide-titre" hidden>
+      <h2 id="aide-titre">Comment explorer</h2>
+      <p>Si vous ne touchez à rien, la caméra fait lentement le tour de l'île.</p>
+      <ul>
+        <li><strong>Souris</strong> : cliquer-glisser pour tourner autour de l'île, molette pour zoomer ou dézoomer.</li>
+        <li><strong>Écran tactile</strong> : glisser un doigt pour tourner autour de l'île, pincer avec deux doigts pour zoomer ou dézoomer.</li>
+        <li><strong>Clavier</strong> : bouton « Comment explorer » accessible avec Tab, puis Entrée pour ouvrir ou fermer ce panneau.</li>
+      </ul>
+      <p>La caméra reste toujours au-dessus de l'eau. Après quelques secondes sans geste, la rotation automatique reprend.</p>
+    </section>
+
+    <!-- Messages importants, lus par les lecteurs d'écran -->
+    <p id="annonce" class="annonce" aria-live="polite"></p>
+
+    <!-- Messages de secours -->
+    <div id="erreur" class="erreur" role="alert" hidden></div>
+  </main>
+
+  <!-- Amorce : importe Three.js, le rend global, puis charge les scripts classiques du projet dans l'ordre. -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    window.THREE = THREE;
+    window.OrbitControls = OrbitControls;
+
+    // Ordre important : scene.js d'abord, main.js en dernier.
+    const SCRIPTS = ['assets/js/scene.js', 'assets/js/monde.js', 'assets/js/main.js'];
+    for (const src of SCRIPTS) {
+      await new Promise((ok, echec) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = ok;
+        s.onerror = () => echec(new Error('Script introuvable : ' + src));
+        document.body.appendChild(s);
+      });
+    }
+    window.dispatchEvent(new Event('three-pret'));
+  </script>
+
+  <!-- Si Three.js n'est pas chargé au bout de 10 secondes (pas d'internet, CDN bloqué), on prévient. -->
+  <script>
+    setTimeout(function () {
+      if (!window.THREE) {
+        var e = document.getElementById('erreur');
+        e.textContent = 'La 3D n\'a pas pu se charger. Vérifiez votre connexion internet puis rechargez la page.';
+        e.hidden = false;
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
