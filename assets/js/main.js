@@ -6,6 +6,7 @@
   Monde.construire(Scene3D.scene);
 
   var reduit = Scene3D.reduireMouvements;
+  Moutons.creer(Scene3D.scene, reduit);
   var AMPLITUDE_VAGUES = reduit ? 0.12 : 0.35;
   var VITESSE_ROTATION = reduit ? 0.15 : 0.5;   // tour lent (autoRotateSpeed 0.5 ≈ un tour en 2 minutes)
   var REPRISE_APRES = 6;                        // secondes sans geste avant que la rotation reprenne
@@ -53,6 +54,7 @@
       controles.update(delta);
     }
     Monde.animerMer(temps, AMPLITUDE_VAGUES);
+    Moutons.mettreAJour(delta); // les moutons se promènent seuls, dans les deux modes
   });
 
   // --- Interface ---

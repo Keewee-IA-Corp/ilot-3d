@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## I3L-20261130-152634 — Ajouter trois moutons qui se promènent seuls sur l'île
+
+- Nouveau fichier `assets/js/moutons.js` : trois moutons low-poly construits en code (corps laineux, tête sombre avec toupet et oreilles, quatre pattes), qui projettent leur ombre.
+- Promenade autonome : chaque mouton choisit un point à quelques mètres, se tourne vers lui, y marche (vitesse basée sur le temps écoulé), broute quelques secondes tête baissée, puis repart. Les départs sont décalés pour qu'ils ne bougent pas tous en même temps.
+- Les moutons suivent le relief et restent sur la terre ferme : chaque pas est vérifié avant d'être fait ; au bord de la plage (sable sec, nettement au-dessus de l'eau), devant un rocher, un palmier, la cabane ou un autre mouton, ils s'arrêtent et choisissent une autre direction.
+- Ils se promènent en vue d'ensemble comme à pied. Avec `prefers-reduced-motion`, ils se déplacent toujours mais sans balancement des pattes.
+- Description de la scène (`aria-label`), panneau « Comment explorer » et README mis à jour. Scripts passés en version `?v=5`.
+
 ## I3L-20261130-145631 — Faire sauter le promeneur
 
 - À pied, la barre Espace fait sauter le promeneur : impulsion vers le haut puis retombée sous l'effet de la gravité (environ 1 m de haut, un peu plus d'une demi-seconde en l'air), calculée avec le temps écoulé.

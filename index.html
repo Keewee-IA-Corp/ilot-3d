@@ -22,7 +22,7 @@
     <h1 class="sr-only">Ilot 3D : une île low-poly au milieu de l'océan</h1>
 
     <!-- Le canvas 3D occupe tout l'écran -->
-    <canvas id="scene" aria-label="Scène 3D : une petite île low-poly entourée d'une mer bleue, avec une plage de sable, de l'herbe, une colline, des palmiers, des rochers et une cabane en bois"></canvas>
+    <canvas id="scene" aria-label="Scène 3D : une petite île low-poly entourée d'une mer bleue, avec une plage de sable, de l'herbe, une colline, des palmiers, des rochers, une cabane en bois et trois moutons qui se promènent"></canvas>
 
     <!-- Interface (HUD) en HTML par-dessus la 3D -->
     <div class="hud">
@@ -46,6 +46,7 @@
           <li><strong>Se promener</strong> : le grand bouton « Se promener sur l'île » en bas de l'écran (ou « Se promener » en haut) vous dépose sur la plage pour marcher sur l'île.</li>
           <li><strong>Mode tactile</strong> : le bouton « Mode tactile » en haut vous dépose sur la plage avec des boutons à l'écran pour marcher au doigt.</li>
         </ul>
+        <p>Trois moutons se promènent seuls sur l'île et s'arrêtent de temps en temps pour brouter.</p>
         <p>La caméra reste toujours au-dessus de l'eau. Après quelques secondes sans geste, la rotation automatique reprend.</p>
       </div>
       <!-- Aide de la promenade à pied -->
@@ -101,8 +102,8 @@
     window.PointerLockControls = PointerLockControls;
 
     // Ordre important : scene.js d'abord, main.js en dernier.
-    const SCRIPTS = ['assets/js/scene.js', 'assets/js/monde.js', 'assets/js/joueur.js', 'assets/js/main.js'];
-    const VERSION = '4'; // à changer à chaque mise à jour des scripts, pour contourner le cache du navigateur
+    const SCRIPTS = ['assets/js/scene.js', 'assets/js/monde.js', 'assets/js/joueur.js', 'assets/js/moutons.js', 'assets/js/main.js'];
+    const VERSION = '5'; // à changer à chaque mise à jour des scripts, pour contourner le cache du navigateur
     for (const src of SCRIPTS) {
       await new Promise((ok, echec) => {
         const s = document.createElement('script');
