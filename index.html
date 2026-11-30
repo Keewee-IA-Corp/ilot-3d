@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ilot 3D — une île low-poly à explorer</title>
   <!-- ?v=… : force le navigateur à recharger les fichiers après une mise à jour (pas d'ancienne version en cache) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 
   <!-- Three.js depuis le CDN, version figée. Seule dépendance externe autorisée (skill environnements-3d-threejs). -->
   <script type="importmap">
@@ -55,11 +55,12 @@
           <li><strong>Commencer</strong> (ordinateur) : cliquer dans la scène pour prendre la main avec la souris.</li>
           <li><strong>Souris</strong> : bouger la souris pour regarder autour de vous.</li>
           <li><strong>Clavier</strong> : Z / W ou ↑ pour avancer, S ou ↓ pour reculer, Q / A ou ← pour aller à gauche, D ou → pour aller à droite.</li>
+          <li><strong>Espace</strong> : sauter (un seul saut à la fois, on retombe avant de pouvoir ressauter).</li>
           <li><strong>Échap</strong> : revenir à la vue d'ensemble.</li>
-          <li><strong>Écran tactile</strong> : toucher le bouton « Mode tactile » en haut pour afficher les boutons de marche, puis les maintenir appuyés pour avancer, reculer, tourner à gauche ou à droite. Toucher de nouveau « Mode tactile » les masque.</li>
+          <li><strong>Écran tactile</strong> : toucher le bouton « Mode tactile » en haut pour afficher les boutons de marche, puis les maintenir appuyés pour avancer, reculer, tourner à gauche ou à droite. Le bouton « Sauter », au centre, fait sauter. Toucher de nouveau « Mode tactile » les masque.</li>
           <li><strong>Vue d'ensemble</strong> : le bouton en haut ramène aussi au-dessus de l'île.</li>
         </ul>
-        <p>Vous suivez le relief ; la cabane et les rochers vous barrent la route, et l'on ne peut pas aller dans l'eau au-delà de la plage.</p>
+        <p>Vous suivez le relief ; la cabane et les rochers vous barrent la route, même en sautant, et l'on ne peut pas aller dans l'eau au-delà de la plage.</p>
       </div>
     </section>
 
@@ -78,6 +79,8 @@
       <button type="button" class="pad-bouton pad-gauche" data-commande="tournerGauche" aria-label="Tourner à gauche">↺</button>
       <button type="button" class="pad-bouton pad-droite" data-commande="tournerDroite" aria-label="Tourner à droite">↻</button>
       <button type="button" class="pad-bouton pad-reculer" data-commande="reculer" aria-label="Reculer">▼</button>
+      <!-- Bouton de saut, au centre de la croix : un appui = un saut -->
+      <button type="button" id="btn-sauter" class="pad-bouton pad-sauter">Sauter</button>
     </div>
 
     <!-- Messages importants, lus par les lecteurs d'écran -->
@@ -99,7 +102,7 @@
 
     // Ordre important : scene.js d'abord, main.js en dernier.
     const SCRIPTS = ['assets/js/scene.js', 'assets/js/monde.js', 'assets/js/joueur.js', 'assets/js/main.js'];
-    const VERSION = '3'; // à changer à chaque mise à jour des scripts, pour contourner le cache du navigateur
+    const VERSION = '4'; // à changer à chaque mise à jour des scripts, pour contourner le cache du navigateur
     for (const src of SCRIPTS) {
       await new Promise((ok, echec) => {
         const s = document.createElement('script');

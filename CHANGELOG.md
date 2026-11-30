@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## I3L-20261130-145631 — Faire sauter le promeneur
+
+- À pied, la barre Espace fait sauter le promeneur : impulsion vers le haut puis retombée sous l'effet de la gravité (environ 1 m de haut, un peu plus d'une demi-seconde en l'air), calculée avec le temps écoulé.
+- Animation de saut : montée et descente de la caméra, puis légère flexion des genoux à l'atterrissage (supprimée si l'on demande moins d'animations, `prefers-reduced-motion`).
+- Pas de double saut : tant que le promeneur est en l'air, Espace et le bouton « Sauter » sont sans effet ; la répétition automatique de la touche maintenue est ignorée.
+- À l'atterrissage, la marche reprend normalement et la caméra suit de nouveau le relief.
+- En l'air, les mêmes collisions qu'à pied s'appliquent : on ne traverse ni la cabane, ni les rochers, ni les troncs de palmiers, et l'on ne peut pas sauter dans l'eau au-delà de la plage.
+- Mode tactile : nouveau bouton rond « Sauter » au centre de la croix de marche (déclenche le saut dès le contact du doigt, ou avec Entrée au clavier).
+- Panneau « Comment explorer », messages d'accueil de la promenade et README mis à jour. Feuille de style et scripts passés en version `?v=4`.
+
 ## I3L-20261130-145041 — Ajouter un bouton d'activation du mode tactile
 
 - Nouveau bouton « Mode tactile » en haut de l'écran, visible en vue d'ensemble comme à pied, avec son état indiqué par `aria-pressed` (couleurs inversées quand il est activé).

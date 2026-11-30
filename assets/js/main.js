@@ -105,9 +105,9 @@
   }
 
   function consigneMarche() {
-    if (modeTactile) return 'Vous êtes sur la plage. Maintenez les boutons en bas de l\'écran pour avancer, reculer et tourner.';
+    if (modeTactile) return 'Vous êtes sur la plage. Maintenez les boutons en bas de l\'écran pour avancer, reculer et tourner ; « Sauter » au centre pour sauter.';
     if (ecranTactile) return 'Vous êtes sur la plage. Touchez « Mode tactile » en haut pour marcher au doigt.';
-    return 'Vous êtes sur la plage. Cliquez dans la scène pour regarder avec la souris, puis marchez avec ZQSD, WASD ou les flèches. Échap : vue d\'ensemble.';
+    return 'Vous êtes sur la plage. Cliquez dans la scène pour regarder avec la souris, puis marchez avec ZQSD, WASD ou les flèches, Espace pour sauter. Échap : vue d\'ensemble.';
   }
 
   function sePromener() {
@@ -151,7 +151,7 @@
   });
   Joueur.surVerrouillage(function () {
     fermerAide();
-    annoncer('Regardez avec la souris, marchez avec ZQSD, WASD ou les flèches. Échap : vue d\'ensemble.', 6000);
+    annoncer('Regardez avec la souris, marchez avec ZQSD, WASD ou les flèches, Espace pour sauter. Échap : vue d\'ensemble.', 6000);
   });
   // Échap libère la souris (géré par le navigateur) : on revient alors à la vue d'ensemble.
   Joueur.surLiberation(vueEnsemble);
@@ -175,6 +175,18 @@
     });
     return { relacherTout: function () { Array.prototype.forEach.call(boutons, relacher); } };
   })();
+
+  // Bouton « Sauter » : le saut part dès que le doigt touche (comme la barre Espace au clavier).
+  // Au clavier (Entrée sur le bouton), l'événement click arrive sans pointerdown : e.detail vaut alors 0.
+  var boutonSauter = document.getElementById('btn-sauter');
+  boutonSauter.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    Joueur.sauter();
+  });
+  boutonSauter.addEventListener('click', function (e) {
+    if (e.detail === 0) Joueur.sauter();
+  });
+  boutonSauter.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   // Bouton « Mode tactile » : active ou coupe les boutons de marche à l'écran.
   // Activé depuis la vue d'ensemble, il dépose aussi le visiteur sur la plage (les boutons servent à marcher).

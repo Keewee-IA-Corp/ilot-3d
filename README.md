@@ -25,14 +25,15 @@ Ouvrez `index.html` dans un navigateur récent (double-clic suffit, aucun serveu
 ### Se promener à pied
 
 - Le grand bouton « Se promener sur l'île », en bas au centre de l'écran (ou le bouton « Se promener » en haut à droite), vous dépose sur la plage, à hauteur d'yeux, face à l'intérieur de l'île. Le bouton devient « Vue d'ensemble » pour revenir.
-- **Ordinateur** : cliquez dans la scène pour commencer, puis bougez la souris pour regarder autour. Marchez avec **ZQSD**, **WASD** ou les **flèches**. **Échap** ramène à la vue d'ensemble.
-- **Écran tactile** : touchez le bouton « Mode tactile » (en haut, disponible en vue d'ensemble comme à pied) : des boutons apparaissent en bas de l'écran (à maintenir appuyés) pour avancer, reculer et tourner à gauche ou à droite. Depuis la vue d'ensemble, il vous dépose aussi sur la plage. Touchez de nouveau « Mode tactile » pour masquer ces boutons. Le mode tactile est coupé à chaque ouverture de la page.
+- **Ordinateur** : cliquez dans la scène pour commencer, puis bougez la souris pour regarder autour. Marchez avec **ZQSD**, **WASD** ou les **flèches**, sautez avec la **barre Espace**. **Échap** ramène à la vue d'ensemble.
+- **Écran tactile** : touchez le bouton « Mode tactile » (en haut, disponible en vue d'ensemble comme à pied) : des boutons apparaissent en bas de l'écran (à maintenir appuyés) pour avancer, reculer et tourner à gauche ou à droite, avec au centre un bouton « Sauter ». Depuis la vue d'ensemble, il vous dépose aussi sur la plage. Touchez de nouveau « Mode tactile » pour masquer ces boutons. Le mode tactile est coupé à chaque ouverture de la page.
 - On suit le relief, la cabane et les rochers (ainsi que les troncs de palmiers) barrent la route, et l'on ne peut pas aller dans l'eau au-delà de la plage.
+- **Saut** : environ 1 m de haut, on retombe sous l'effet de la gravité puis on reprend la marche sur le relief. Pas de double saut : il faut avoir atterri pour ressauter. En l'air, les obstacles et le bord de la plage bloquent toujours.
 
 ## Organisation du code
 
 - `assets/js/scene.js` : moteur de rendu, caméra, ciel, brume, soleil et ombres, boucle d'animation.
 - `assets/js/monde.js` : construction de l'île (relief, mer animée, palmiers, rochers, cabane), entièrement en code ; zones où l'on peut marcher (`peutMarcher`) et point de départ de la promenade.
-- `assets/js/joueur.js` : la promenade à pied (commandes clavier, souris et tactiles, déplacement, collisions, suivi du relief).
+- `assets/js/joueur.js` : la promenade à pied (commandes clavier, souris et tactiles, déplacement, saut, collisions, suivi du relief).
 - `assets/js/main.js` : contrôles de la caméra, passage d'un mode à l'autre et interface.
 - `assets/css/style.css` : mise en page plein écran et interface par-dessus la 3D.

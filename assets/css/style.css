@@ -58,7 +58,7 @@ body:not(.mode-marche) .annonce { bottom: calc(var(--hauteur-appel) + 2 * var(--
   display: grid; gap: 6px;
   grid-template-columns: repeat(3, var(--bouton-pad));
   grid-template-rows: repeat(3, var(--bouton-pad));
-  grid-template-areas: ". av ." "tg . td" ". re .";
+  grid-template-areas: ". av ." "tg sa td" ". re .";
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .pad[hidden] { display: none; }
@@ -72,6 +72,8 @@ body:not(.mode-marche) .annonce { bottom: calc(var(--hauteur-appel) + 2 * var(--
 .pad-gauche { grid-area: tg; }
 .pad-droite { grid-area: td; }
 .pad-reculer { grid-area: re; }
+/* Bouton « Sauter » au centre de la croix, en texte (plus petit que les flèches) */
+.pad-sauter { grid-area: sa; font-size: 0.8rem; font-weight: 700; border-radius: 50%; }
 
 .panneau {
   /* --bas-hud : bas des boutons du haut, mesuré par main.js (ils peuvent passer sur plusieurs lignes) */
