@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## I3L-20261130-145041 — Ajouter un bouton d'activation du mode tactile
+
+- Nouveau bouton « Mode tactile » en haut de l'écran, visible en vue d'ensemble comme à pied, avec son état indiqué par `aria-pressed` (couleurs inversées quand il est activé).
+- Le mode tactile est coupé au démarrage (ordinateur comme téléphone) et n'est plus activé automatiquement au premier contact du doigt : seul ce bouton affiche les boutons de marche (avancer, reculer, tourner). Le réglage n'est pas conservé entre deux visites.
+- Activé depuis la vue d'ensemble, il dépose le visiteur sur la plage avec les boutons de marche ; activé à pied, il les affiche ; un nouvel appui les masque (et relâche toute commande en cours). Chaque changement est annoncé dans la zone `aria-live`.
+- Messages d'accueil et panneau « Comment explorer » mis à jour ; sur écran tactile, ils invitent à toucher « Mode tactile ».
+- Le panneau d'aide se place sous les boutons du haut quelle que soit la largeur d'écran (hauteur mesurée), boutons du haut un peu plus étroits sous 430 px.
+- Feuille de style et scripts passés en version `?v=3`.
+
 ## I3L-20261128-232514-2 — Se promener à pied sur l'île (correction)
 
 - Retour de validation « aucun bouton Se promener » : ajout d'un grand bouton bien visible « Se promener sur l'île », en bas au centre de l'écran en vue d'ensemble (il disparaît à pied et revient au retour). Le petit bouton « Se promener / Vue d'ensemble » du haut reste disponible.

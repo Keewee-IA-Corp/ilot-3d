@@ -26,7 +26,7 @@ Ouvrez `index.html` dans un navigateur récent (double-clic suffit, aucun serveu
 
 - Le grand bouton « Se promener sur l'île », en bas au centre de l'écran (ou le bouton « Se promener » en haut à droite), vous dépose sur la plage, à hauteur d'yeux, face à l'intérieur de l'île. Le bouton devient « Vue d'ensemble » pour revenir.
 - **Ordinateur** : cliquez dans la scène pour commencer, puis bougez la souris pour regarder autour. Marchez avec **ZQSD**, **WASD** ou les **flèches**. **Échap** ramène à la vue d'ensemble.
-- **Écran tactile** : des boutons en bas de l'écran (à maintenir appuyés) permettent d'avancer, de reculer et de tourner à gauche ou à droite.
+- **Écran tactile** : touchez le bouton « Mode tactile » (en haut, disponible en vue d'ensemble comme à pied) : des boutons apparaissent en bas de l'écran (à maintenir appuyés) pour avancer, reculer et tourner à gauche ou à droite. Depuis la vue d'ensemble, il vous dépose aussi sur la plage. Touchez de nouveau « Mode tactile » pour masquer ces boutons. Le mode tactile est coupé à chaque ouverture de la page.
 - On suit le relief, la cabane et les rochers (ainsi que les troncs de palmiers) barrent la route, et l'on ne peut pas aller dans l'eau au-delà de la plage.
 
 ## Organisation du code

@@ -30,6 +30,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--polic
 }
 .hud-bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
 .hud-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+/* Bouton « Mode tactile » activé : couleurs inversées */
+.hud-bouton[aria-pressed="true"] { background: #fff; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 430px) {
+  .hud-bouton { padding: 8px 10px; }
+}
 
 /* Grand bouton « Se promener sur l'île », en bas au centre, en vue d'ensemble seulement */
 .appel {
@@ -69,16 +74,13 @@ body:not(.mode-marche) .annonce { bottom: calc(var(--hauteur-appel) + 2 * var(--
 .pad-reculer { grid-area: re; }
 
 .panneau {
-  position: fixed; top: 64px; right: var(--espace); max-width: min(360px, calc(100% - 2 * var(--espace)));
-  max-height: calc(100% - 120px); overflow-y: auto;
+  /* --bas-hud : bas des boutons du haut, mesuré par main.js (ils peuvent passer sur plusieurs lignes) */
+  position: fixed; top: calc(var(--bas-hud, 52px) + var(--espace)); right: var(--espace); max-width: min(360px, calc(100% - 2 * var(--espace)));
+  max-height: calc(100% - var(--bas-hud, 52px) - 2 * var(--espace) - 56px); overflow-y: auto;
   padding: var(--espace) 16px; background: var(--fond-panneau); border-radius: var(--rayon);
   font-size: 0.95rem; line-height: 1.4;
 }
 .panneau[hidden] { display: none; }
-/* Petit écran : les boutons du haut passent sur deux lignes, le panneau descend d'autant */
-@media (max-width: 430px) {
-  .panneau { top: 108px; max-height: calc(100% - 164px); }
-}
 .panneau h2 { margin: 0 0 6px; font-size: 1.05rem; }
 .panneau p { margin: 0 0 8px; }
 .panneau ul { margin: 0 0 8px; padding-left: 18px; }
@@ -89,7 +91,7 @@ body:not(.mode-marche) .annonce { bottom: calc(var(--hauteur-appel) + 2 * var(--
   padding: 6px 12px; background: var(--fond-panneau); border-radius: var(--rayon); font-size: 0.9rem; }
 .annonce:empty { display: none; }
 /* À pied sur écran tactile, l'annonce passe au-dessus des boutons de marche */
-.mode-marche.tactile .annonce { bottom: calc(var(--hauteur-pad) + 2 * var(--espace)); }
+.mode-marche.mode-tactile .annonce { bottom: calc(var(--hauteur-pad) + 2 * var(--espace)); }
 
 .erreur { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
   background: #f6efe4; font-size: 1.1rem; }

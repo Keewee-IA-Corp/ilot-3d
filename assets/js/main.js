@@ -72,32 +72,42 @@
     if (duree) minuterieAnnonce = setTimeout(function () { annonce.textContent = ''; }, duree);
   }
 
-  // Écran tactile : détecté au démarrage, ou dès le premier contact du doigt.
-  var tactile = !!(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches);
-  window.addEventListener('touchstart', function () {
-    if (!tactile) { tactile = true; majInterface(); }
-  }, { passive: true });
+  var hud = document.querySelector('.hud');
+  var boutonTactile = document.getElementById('btn-tactile');
+
+  // Mode tactile : coupé au départ (ordinateur comme téléphone), activé uniquement par le bouton « Mode tactile ».
+  // Non conservé entre deux visites. L'écran tactile détecté sert seulement à adapter les messages.
+  var modeTactile = false;
+  var ecranTactile = !!(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches);
 
   function fermerAide() {
     aide.hidden = true;
     bouton.setAttribute('aria-expanded', 'false');
   }
 
+  // Le panneau d'aide se place juste sous les boutons du haut, qui peuvent passer sur plusieurs lignes.
+  function placerPanneau() {
+    document.documentElement.style.setProperty('--bas-hud', Math.ceil(hud.getBoundingClientRect().bottom) + 'px');
+  }
+  window.addEventListener('resize', placerPanneau);
+
   function majInterface() {
     var marche = mode === 'marche';
     document.body.classList.toggle('mode-marche', marche);
-    document.body.classList.toggle('tactile', tactile);
+    document.body.classList.toggle('mode-tactile', modeTactile);
     boutonMode.textContent = marche ? 'Vue d\'ensemble' : 'Se promener';
+    boutonTactile.setAttribute('aria-pressed', String(modeTactile));
     boutonPromenade.hidden = marche;
     aideEnsemble.hidden = marche;
     aideMarche.hidden = !marche;
-    pad.hidden = !(marche && tactile);
+    pad.hidden = !(marche && modeTactile);
+    placerPanneau();
   }
 
   function consigneMarche() {
-    return tactile
-      ? 'Vous êtes sur la plage. Maintenez les boutons en bas de l\'écran pour avancer, reculer et tourner.'
-      : 'Vous êtes sur la plage. Cliquez dans la scène pour regarder avec la souris, puis marchez avec ZQSD, WASD ou les flèches. Échap : vue d\'ensemble.';
+    if (modeTactile) return 'Vous êtes sur la plage. Maintenez les boutons en bas de l\'écran pour avancer, reculer et tourner.';
+    if (ecranTactile) return 'Vous êtes sur la plage. Touchez « Mode tactile » en haut pour marcher au doigt.';
+    return 'Vous êtes sur la plage. Cliquez dans la scène pour regarder avec la souris, puis marchez avec ZQSD, WASD ou les flèches. Échap : vue d\'ensemble.';
   }
 
   function sePromener() {
@@ -108,7 +118,7 @@
     mode = 'marche';
     Joueur.entrer();
     majInterface();
-    annoncer(consigneMarche(), tactile ? 8000 : 0);
+    annoncer(consigneMarche(), (modeTactile || ecranTactile) ? 8000 : 0);
   }
 
   function vueEnsemble() {
@@ -166,6 +176,22 @@
     return { relacherTout: function () { Array.prototype.forEach.call(boutons, relacher); } };
   })();
 
+  // Bouton « Mode tactile » : active ou coupe les boutons de marche à l'écran.
+  // Activé depuis la vue d'ensemble, il dépose aussi le visiteur sur la plage (les boutons servent à marcher).
+  boutonTactile.addEventListener('click', function () {
+    modeTactile = !modeTactile;
+    if (!modeTactile) {
+      toucherPad.relacherTout();
+      majInterface();
+      annoncer('Mode tactile désactivé : les boutons de marche sont masqués.', 5000);
+    } else if (mode === 'ensemble') {
+      sePromener(); // annonce déjà les boutons de marche
+    } else {
+      majInterface();
+      annoncer('Mode tactile activé. ' + consigneMarche().replace('Vous êtes sur la plage. ', ''), 8000);
+    }
+  });
+
   // Panneau d'aide « Comment explorer » (son contenu suit le mode en cours)
   bouton.addEventListener('click', function () {
     var ouvert = aide.hidden;
@@ -183,7 +209,9 @@
   });
 
   majInterface();
-  annoncer('Bienvenue sur l\'île ! Glissez pour tourner autour, zoomez, ou touchez « Se promener sur l\'île » pour marcher.', 8000);
+  annoncer(ecranTactile
+    ? 'Bienvenue sur l\'île ! Glissez pour tourner autour, zoomez, ou touchez « Mode tactile » pour marcher au doigt.'
+    : 'Bienvenue sur l\'île ! Glissez pour tourner autour, zoomez, ou touchez « Se promener sur l\'île » pour marcher.', 8000);
 
   Scene3D.demarrer();
 })();
